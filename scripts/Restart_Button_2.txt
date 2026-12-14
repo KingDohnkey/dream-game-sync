@@ -1,0 +1,4 @@
+when clicked {
+  close_screen()
+  restart_room()
+}
