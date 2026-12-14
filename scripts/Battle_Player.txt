@@ -23,15 +23,14 @@ every frame {
   text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.hp), x, y - 34)
   var line = ""
   for i in 1 to len(mon.moves) {
-    line = line + str(
+    line = line + str(i) + ":" + mon.moves[i - 1] + "  "
   }
-text("1: " + player_moves[0] + "   2: " + player_moves[1], 160, 150)
-if turn == "player" {
-  if key_pressed("1") {
-    use_move(player_moves[0])
-  }
-  if key_pressed("2") {
-    use_move(player_moves[1])
+  text(line, 160, 150)
+  if turn == "player" {
+  for i in 1 to len(mon.moves) {
+    if key_pressed(str(i)) {
+      use_move(mon.moves[i - 1])
+    }
   }
 }
 }
