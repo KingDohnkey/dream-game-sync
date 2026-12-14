@@ -25,7 +25,7 @@ every frame {
     after 2 seconds {
       var m = data_row("Moves", choose(enemy_moves))
       if random_int(1, 100) <= m.accuracy {
-        player_hp -= m.power
+        party[0].hp -= m.power
         battle_msg = enemy_kind + " used " + m.name + "!"
       } else {
         battle_msg = enemy_kind + " missed!"
@@ -40,7 +40,7 @@ every frame {
       close_screen()
     }
   }
-  if player_hp <= 0 and not over {
+  if party[0].hp <= 0 and not over {
     over = true
     after 3 seconds {
       close_screen()
@@ -49,7 +49,7 @@ every frame {
   if over and enemy_hp <= 0 {
     text("You Won!", 140, 75)
   }
-    if over and player_hp <= 0 {
+    if over and party[0].hp <= 0 {
     text("You Lost...", 140, 75)
   }
     text(battle_msg, 140, 160)
