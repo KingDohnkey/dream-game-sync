@@ -12,7 +12,6 @@ when clicked {
   if got_starter == false {
     open_screen("Starter Selection")
     got_starter = true
-  add(party, make_creature("Wyvern Baby"))
   set_sprite("pouch opened")
   }
 }
