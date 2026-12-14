@@ -1,6 +1,4 @@
-global player_hp = 20
 global turn = "player"
-global player_moves = ["Scratch", "Lunge"]
 
 when created {
   turn = "player"
@@ -13,15 +11,20 @@ fn use_move(name) {
   var m = data_row("Moves", name)
   if random_int(1, 100) <= m.accuracy {
     enemy_hp -= m.power
-    battle_msg = "You used " + m.name + "!"
+    battle_msg = party[0].kind + " used  " + m.name + "!"
   } else {
-    battle_msg = "You missed!"  
+    battle_msg = party[0].kind + " missed!"  
     }
     turn = "enemy"
 }
 
 every frame {
-text("Player HP: " + str(player_hp), x, y - 34)
+  var mon = party[0]
+  text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.hp), x, y - 34)
+  var line = ""
+  for i in 1 to len(mon.moves) {
+    line = line + str(
+  }
 text("1: " + player_moves[0] + "   2: " + player_moves[1], 160, 150)
 if turn == "player" {
   if key_pressed("1") {
