@@ -1,0 +1,8 @@
+when clicked {
+  close_screen()
+}
+
+// the same key that opened it closes it again
+when key pressed "p" {
+  close_screen()
+}

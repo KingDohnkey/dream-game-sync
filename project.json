@@ -1,0 +1,65 @@
+{
+  "app": "PixelNest",
+  "version": 2,
+  "project": {
+    "id": "pmxme83unok7qf",
+    "name": "Wizard Creatures v0.1",
+    "icon": "tree",
+    "color": "#7ec8e3",
+    "desc": "",
+    "notes": "",
+    "todos": [],
+    "sections": {
+      "characters": [
+        "Player",
+        "Enemies",
+        "NPCs"
+      ],
+      "items": [
+        "Weapons",
+        "Pickups",
+        "Inventory"
+      ],
+      "tiles": [
+        "Ground",
+        "Walls",
+        "Props"
+      ],
+      "backgrounds": [
+        "Levels",
+        "Menus"
+      ],
+      "ui": [
+        "Buttons",
+        "Panels",
+        "HUD"
+      ],
+      "effects": [
+        "Combat",
+        "Magic"
+      ],
+      "fonts": [
+        "Text",
+        "Titles"
+      ],
+      "sfx": [
+        "Player",
+        "Enemies",
+        "UI",
+        "World"
+      ],
+      "music": [
+        "Levels",
+        "Menus",
+        "Jingles"
+      ]
+    },
+    "created": 1797199575935,
+    "updated": 1797268192536,
+    "github": {
+      "owner": "KingDohnkey",
+      "repo": "dream-game-sync",
+      "branch": "main"
+    }
+  }
+}

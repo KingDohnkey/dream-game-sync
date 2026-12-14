@@ -1,0 +1,31 @@
+global party = []
+global got_starter = false
+var walk_speed = 60
+var creatures = 0
+
+every frame {
+  var dx = key("right") - key("left")
+  var dy = key("down") - key("up")
+  if dx != 0 and dy != 0 {
+    dx *= 0.7071
+    dy *= 0.7071
+  }
+  vx = dx * walk_speed
+  vy = dy * walk_speed
+  if dx != 0 {
+    flip = dx < 0
+  }
+  move_and_collide()
+  if dy > 0 {
+    play_animation("wizard mc")
+    animation_speed = 1
+  }
+  if dx == 0 and dy == 0 {
+    animation_speed = 0
+    frame = 0
+  }
+  if dy < 0 {
+    play_animation("wizard walk north")
+    animation_speed = 1
+  }
+}

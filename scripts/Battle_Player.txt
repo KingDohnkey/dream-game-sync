@@ -1,0 +1,34 @@
+global player_hp = 20
+global turn = "player"
+global player_moves = ["Scratch", "Lunge"]
+
+when created {
+  turn = "player"
+  battle_msg = ""
+  var c = data_row("Creatures", party[0].kind)
+  set_sprite(c.sprite)
+}
+
+fn use_move(name) {
+  var m = data_row("Moves", name)
+  if random_int(1, 100) <= m.accuracy {
+    enemy_hp -= m.power
+    battle_msg = "You used " + m.name + "!"
+  } else {
+    battle_msg = "You missed!"  
+    }
+    turn = "enemy"
+}
+
+every frame {
+text("Player HP: " + str(player_hp), x, y - 34)
+text("1: " + player_moves[0] + "   2: " + player_moves[1], 160, 150)
+if turn == "player" {
+  if key_pressed("1") {
+    use_move(player_moves[0])
+  }
+  if key_pressed("2") {
+    use_move(player_moves[1])
+  }
+}
+}
