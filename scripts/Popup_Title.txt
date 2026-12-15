@@ -1,5 +1,0 @@
-when created {
-  after 2 seconds {
-    go_to("Battle")
-  }
-}
