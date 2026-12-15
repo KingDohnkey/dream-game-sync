@@ -1,10 +1,7 @@
-global enemy_hp = 10
-global enemy_max_hp = 10
 global enemy_party = []
 global battle_msg = ""
 var thinking = false
 var over = false
-var enemy_moves = []
 
 fn make_creature(kind) {
   var c = data_row("Creatures", kind)
@@ -17,14 +14,10 @@ fn make_creature(kind) {
 }
 
 when created {
+enemy_party = []
+add(enemy_party, make_creature("Goblin"))
 var c = data_row("Creatures", enemy_kind)
 set_sprite(c.sprite)
-enemy_hp = c.hp
-enemy_max_hp = c.hp
-if c.move1 != "" {add(enemy_moves, c.move1) }
-if c.move2 != "" {add(enemy_moves, c.move2) }
-if c.move3 != "" {add(enemy_moves, c.move3) }
-if c.move4 != "" {add(enemy_moves, c.move4) }
 turn = "player"
 battle_msg = ""
 }
