@@ -1,0 +1,3 @@
+when touching Player {
+  go_to("Route 1")
+}
