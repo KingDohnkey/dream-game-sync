@@ -15,7 +15,7 @@ fn make_creature(kind) {
 
 when created {
 enemy_party = []
-add(enemy_party, make_creature("Goblin"))
+add(enemy_party, make_creature(enemy_party[0].kind))
 var c = data_row("Creatures", enemy_kind)
 set_sprite(c.sprite)
 turn = "player"

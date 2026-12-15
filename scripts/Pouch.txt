@@ -1,7 +1,6 @@
 when clicked {
   if got_starter == false {
     open_screen("Starter Selection")
-    play_sound()
   set_sprite("pouch opened")
   }
 }
