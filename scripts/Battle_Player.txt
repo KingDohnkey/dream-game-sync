@@ -20,7 +20,7 @@ fn use_move(name) {
 
 every frame {
   var mon = party[0]
-  text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.hp), x, y - 34)
+  text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.max_hp), x, y - 34)
   var line = ""
   for i in 1 to len(mon.moves) {
     line = line + str(i) + ":" + mon.moves[i - 1] + "  "

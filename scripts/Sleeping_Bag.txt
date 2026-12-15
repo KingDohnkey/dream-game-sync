@@ -1,0 +1,3 @@
+when clicked {
+  party[0].hp = Battle_p
+}
