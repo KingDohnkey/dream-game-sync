@@ -1,7 +1,7 @@
 global enemy_kind = ""
 
 when touching Player {
-  enemy_kind = "Goblin"
+  enemy_kind = "Ninja"
   open_screen("Battle")
   destroy()
 }
