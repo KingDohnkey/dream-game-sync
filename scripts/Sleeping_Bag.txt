@@ -1,3 +1,5 @@
 when clicked {
-  party[0].hp = party[0].max_hp
+  for mon in party {
+    mon.hp = mon.max_hp
+  }
 }
