@@ -10,7 +10,7 @@ when created {
 fn use_move(name) {
   var m = data_row("Moves", name)
   if random_int(1, 100) <= m.accuracy {
-    enemy_hp -= m.power
+    enemy_party[0].hp -= m.power
     battle_msg = party[0].kind + " used  " + m.name + "!"
   } else {
     battle_msg = party[0].kind + " missed!"  

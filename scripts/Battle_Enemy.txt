@@ -23,8 +23,8 @@ battle_msg = ""
 }
 
 every frame {
-  text(enemy_kind + " HP: " + str(enemy_hp), x - 18, y - 34)
-  if turn == "enemy" and not thinking and not over and enemy_hp > 0 {
+  text(enemy_kind + " HP: " + str(enemy_party[0].hp), x - 18, y - 34)
+  if turn == "enemy" and not thinking and not over and enemy_party[0].hp > 0 {
     thinking = true
     after 2 seconds {
       var m = data_row("Moves", choose(enemy_moves))
@@ -38,7 +38,7 @@ every frame {
       thinking = false
     }
   }
-  if enemy_hp <= 0 and not over {
+  if enemy_party[0].hp <= 0 and not over {
     over = true
     after 3 seconds {
       close_screen()
@@ -50,7 +50,7 @@ every frame {
       close_screen()
     }
   }
-  if over and enemy_hp <= 0 {
+  if over and enemy_party[0].hp <= 0 {
     text("You Won!", 140, 75)
   }
     if over and party[0].hp <= 0 {
