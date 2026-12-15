@@ -1,5 +1,6 @@
 global enemy_hp = 10
 global enemy_max_hp = 10
+global enemy_party = []
 global battle_msg = ""
 var thinking = false
 var over = false
