@@ -6,7 +6,14 @@ enemy_party = []
 add(enemy_party, make_creature(enemy_kind))
 var c = data_row("Creatures", enemy_kind)
 set_sprite(c.sprite)
-turn = "player"
+if party[0].speed == enemy_party[0].speed {
+  turn = choose("pla)
+}
+if party[0].speed > enemy_party[0].speed {
+  turn = "player" 
+} else {
+  turn = "enemy"
+}
 battle_msg = ""
 }
 
@@ -14,7 +21,7 @@ every frame {
   text(enemy_kind + " HP: " + str(enemy_party[0].hp) + "/" + str(enemy_party[0].max_hp), x - 24, y - 34)
   if turn == "enemy" and not thinking and not over and enemy_party[0].hp > 0 {
     thinking = true
-    after 2 seconds {
+    after 1.5 seconds {
       var m = data_row("Moves", choose(enemy_party[0].moves))
       if random_int(1, 100) <= m.accuracy {
         party[0].hp -= m.power
@@ -43,6 +50,9 @@ every frame {
   }
     if over and party[0].hp <= 0 {
     text("You Lost...", 140, 75)
+    after 3 seconds {
+    party[0].hp = party[0].max_hp
+    }
   }
     text(battle_msg, 140, 160)
 }
