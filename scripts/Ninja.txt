@@ -1,7 +1,7 @@
 global enemy_kind = ""
 
 every frame {
-  if x == Player.x {
+  if abs(x) - abs (Player.x) < 8 {
     enemy_kind = "Ninja"
     open_screen("Battle")
     destroy()
