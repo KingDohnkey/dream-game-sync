@@ -1,0 +1,10 @@
+global fn make_creature(kind) {
+  var c = data_row("Creatures", kind)
+  var moves = []
+  if c.move1 != "" { add(moves, c.move1) }
+  if c.move2 != "" { add(moves, c.move2) }
+  if c.move3 != "" { add(moves, c.move3) }
+  if c.move4 != "" { add(moves, c.move4) }
+  return {kind: kind, hp: c.hp, max_hp: c.hp, moves: moves}
+}
+
