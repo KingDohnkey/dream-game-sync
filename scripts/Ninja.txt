@@ -1,10 +1,14 @@
 global enemy_kind = ""
-global spotted = false
+var spotted = false
+var beaten = false
 
 every frame {
-  if abs(x - Player.x) < 8 and Player.y > y {
-    enemy_kind = "Ninja"
-    open_screen("Battle")
-    destroy()
+  if spotted == false {
+    if abs(x - Player.x) < 8 and Player.y > y {
+      enemy_kind = "Ninja"
+      open_screen("Battle")
+      spotted = true
+      destroy()
+    }
   }
 }
