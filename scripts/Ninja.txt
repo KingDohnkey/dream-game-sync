@@ -2,11 +2,13 @@ var spotted = false
 var beaten = false
 
 every frame {
-  if spotted == false {
-    if abs(x - Player.x) < 8 and Player.y > y {
-      enemy_kind = "Ninja"
-      open_screen("Battle")
-      spotted = true
+  if got_starter == true {
+    if spotted == false {
+      if abs(x - Player.x) < 8 and Player.y > y {
+        enemy_kind = "Ninja"
+        open_screen("Battle")
+        spotted = true
+      }
     }
   }
 }

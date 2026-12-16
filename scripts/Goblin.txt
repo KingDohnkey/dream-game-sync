@@ -1,5 +1,13 @@
-when touching Player {
-  enemy_kind = "Goblin"
-  open_screen("Battle")
-  destroy()
+var spotted = false
+
+every frame {
+  if got_starter == true {
+    if spotted == false {
+      if abs(x - Player.x) < 8 and Player.y > y {
+        enemy_kind = "Goblin"
+        open_screen("Battle")
+        spotted = true
+      }
+    }
+  }
 }
