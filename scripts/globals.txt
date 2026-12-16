@@ -1,0 +1,6 @@
+global party = []
+global got_starter = false
+global enemy_kind = ""
+global turn = "player"
+global enemy_party = []
+global battle_msg = ""
