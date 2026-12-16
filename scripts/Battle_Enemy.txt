@@ -7,7 +7,7 @@ add(enemy_party, make_creature(enemy_kind))
 var c = data_row("Creatures", enemy_kind)
 set_sprite(c.sprite)
 if party[0].speed == enemy_party[0].speed {
-  turn = choose("pla)
+  turn = choose("player", "enemy")
 }
 if party[0].speed > enemy_party[0].speed {
   turn = "player" 
