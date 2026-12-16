@@ -47,9 +47,11 @@ every frame {
     }
   }
   if over and enemy_party[0].hp <= 0 {
+    enemy_party[0].hp = 0
     text("You Won!", 140, 75)
   }
     if over and party[0].hp <= 0 {
+      party[0].hp = 0
     text("You Lost...", 140, 75)
     after 3 seconds {
     party[0].hp = party[0].max_hp
