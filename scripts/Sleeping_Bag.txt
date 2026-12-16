@@ -1,5 +1,17 @@
+var resting = false
+
 when clicked {
   for mon in party {
     mon.hp = mon.max_hp
+    resting = true
+  }
+}
+
+every frame {
+  if resting == true {
+    go
+    after 3 seconds {
+      resting = false
+    }
   }
 }
