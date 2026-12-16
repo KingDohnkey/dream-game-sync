@@ -2,9 +2,8 @@ var spotted = false
 var beaten = false
 
 every frame {
-  if got_starter == true {
     if spotted == false {
-    start_battle(Ninja)
-      }
-    }
+    start_battle("Ninja")
+    spotted = true
   }
+}
