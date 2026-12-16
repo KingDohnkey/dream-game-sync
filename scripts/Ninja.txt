@@ -4,11 +4,7 @@ var beaten = false
 every frame {
   if got_starter == true {
     if spotted == false {
-      if abs(x - Player.x) < 8 and Player.y > y {
-        enemy_kind = "Ninja"
-        open_screen("Battle")
-        spotted = true
+    start_battle(Ninja)
       }
     }
   }
-}

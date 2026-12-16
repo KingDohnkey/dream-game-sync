@@ -1,11 +1,8 @@
 global fn start_battle(kind){
   if got_starter == true {
-    if spotted == false {
       if abs(x - Player.x) < 8 and Player.y > y {
-        enemy_kind = "Ninja"
+        enemy_kind = kind
         open_screen("Battle")
-        spotted = true
       }
     }
   }
-}
