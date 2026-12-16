@@ -12,3 +12,9 @@ global fn make_creature(kind) {
   if c.move4 != "" { add(moves, c.move4) }
   return {kind: kind, hp: c.hp, max_hp: c.hp, moves: moves}
 }
+
+global fn heal_party() {
+  for mon in party {
+    mon.hp = mon.max_hp
+  }
+}

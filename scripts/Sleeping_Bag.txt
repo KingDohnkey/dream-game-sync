@@ -1,14 +1,5 @@
 var resting = false
 
 when clicked {
-  for mon in party {
-    mon.hp = mon.max_hp
-    resting = true
-  }
-}
-
-every frame {
-  if resting == true {
-    text("Resting...", x ,y)
-  }
+  heal_party()
 }
