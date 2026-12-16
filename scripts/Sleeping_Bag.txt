@@ -9,9 +9,6 @@ when clicked {
 
 every frame {
   if resting == true {
-    go
-    after 3 seconds {
-      resting = false
-    }
+    text("Resting...", x ,y)
   }
 }
