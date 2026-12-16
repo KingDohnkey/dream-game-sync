@@ -1,7 +1,9 @@
 global enemy_kind = ""
 
-when touching Player {
-  enemy_kind = "Ninja"
-  open_screen("Battle")
-  destroy()
+every frame {
+  if x == Player.x {
+    enemy_kind = "Ninja"
+    open_screen("Battle")
+    destroy()
+  }
 }
