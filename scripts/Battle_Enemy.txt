@@ -43,6 +43,7 @@ every frame {
   if party[0].hp <= 0 and not over {
     over = true
     after 3 seconds {
+      heal_party()
       close_screen()
     }
   }
@@ -53,9 +54,6 @@ every frame {
     if over and party[0].hp <= 0 {
       party[0].hp = 0
     text("You Lost...", 140, 75)
-    after 3 seconds {
-    party[0].hp = party[0].max_hp
-    }
   }
     text(battle_msg, 140, 160)
 }
