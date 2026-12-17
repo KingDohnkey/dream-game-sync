@@ -35,4 +35,5 @@ global fn switch_mon() {
   turn = "enemy"
   var c = data_row("Creatures", party[0].kind)
   set_sprite(c.sprite)
+  scale = c.scale
 }
