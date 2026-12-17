@@ -24,6 +24,15 @@ fn use_move(name) {
 }
 }
 
+fn switch_mon() {
+  var temp = party[0]
+  party[0] = party[1]
+  party[1] = temp
+  set_sprite(party[0].sprite)
+  battle_msg = "Come on, " + str(party[0].name) + "!"
+  turn = "enemy"
+}
+
 every frame {
   var mon = party[0]
   text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.max_hp), x - 20, y - 18)
@@ -33,6 +42,9 @@ every frame {
   }
   text(line, 160, 150)
   if turn == "player" {
+    if key_pressed("s") {
+      switch_mon()
+    }
   for i in 1 to len(mon.moves) {
     if key_pressed(str(i)) {
       use_move(mon.moves[i - 1])
