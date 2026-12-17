@@ -37,4 +37,8 @@ every frame {
     }
   }
 }
+  if key_pressed("s") {
+    party[0] = party[1]
+    party[1] = party[0]
+  }
 }
