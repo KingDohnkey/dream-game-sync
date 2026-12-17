@@ -29,7 +29,6 @@ every frame {
   var mon = party[0]
   var c = data_row("Creatures", mon.kind)
   set_sprite(c.sprite)
-  scale = c.scale
   text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.max_hp), x - 20, y - 18)
   var line = ""
   for i in 1 to len(mon.moves) {
