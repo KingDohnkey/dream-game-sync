@@ -31,6 +31,7 @@ fn switch_mon() {
   set_sprite(party[0].sprite)
   battle_msg = "Come on, " + str(party[0].name) + "!"
   turn = "enemy"
+  name
 }
 
 every frame {
@@ -51,8 +52,4 @@ every frame {
     }
   }
 }
-  if key_pressed("s") {
-    party[0] = party[1]
-    party[1] = party[0]
-  }
 }
