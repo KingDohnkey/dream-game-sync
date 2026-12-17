@@ -23,7 +23,8 @@ every frame {
   if turn == "enemy" and not thinking and not over and enemy_party[0].hp > 0 {
     thinking = true
     after 1.5 seconds {
-      var m = data_row("Moves", name)
+      var move_name = choose(enemy_party[0].moves)
+      var m = data_row("Moves", move_name)
       if random_int(1, 100) <= m.accuracy {
         party[0].hp -= damage(enemy_party[0], party[0], name)
         battle_msg = enemy_kind + " used " + m.name + "!"
