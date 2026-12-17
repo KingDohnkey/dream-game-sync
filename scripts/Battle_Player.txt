@@ -21,6 +21,7 @@ fn use_move(name) {
     }
     turn = "enemy"
 }
+}
 
 every frame {
   var mon = party[0]
