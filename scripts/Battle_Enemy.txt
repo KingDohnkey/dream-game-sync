@@ -27,6 +27,12 @@ every frame {
       if random_int(1, 100) <= m.accuracy {
         party[0].hp -= damage(enemy_party[0], party[0], name)
         battle_msg = enemy_kind + " used " + m.name + "!"
+        if last_mult == 2 {
+          battle_msg = "It was super effective!"
+        }
+        if last_mult == 0.5 {
+          battle_msg = "It wasn't very effective..."
+        }
       } else {
         battle_msg = enemy_kind + " missed!"
       }
