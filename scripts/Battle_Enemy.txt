@@ -48,10 +48,14 @@ every frame {
     }
   }
   if party[0].hp <= 0 and not over {
+    if len(party) > 1 {
+      switch_mon()
+    } else {
     over = true
     after 3 seconds {
       heal_party()
       close_screen()
+    }
     }
   }
   if over and enemy_party[0].hp <= 0 {
