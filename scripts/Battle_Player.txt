@@ -28,15 +28,14 @@ fn switch_mon() {
   var temp = party[0]
   party[0] = party[1]
   party[1] = temp
-  set_sprite(party[0].sprite)
-  battle_msg = "Come on, " + str(party[0].name) + "!"
+  battle_msg = "Come on, " + str(party[0].kind) + "!"
   turn = "enemy"
   var c = data_row("Creatures", party[0].kind)
   set_sprite(c.sprite)
 }
 
 every frame {
-  
+  add(party, make_creature("Goblin"))
   var mon = party[0]
   text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.max_hp), x - 20, y - 18)
   var line = ""
