@@ -26,3 +26,13 @@ global fn damage(attacker, defender, move) {
   last_mult = mult
   return m.power * last_mult
 }
+
+global fn switch_mon() {
+  var temp = party[0]
+  party[0] = party[1]
+  party[1] = temp
+  battle_msg = "Come on, " + str(party[0].kind) + "!"
+  turn = "enemy"
+  var c = data_row("Creatures", party[0].kind)
+  set_sprite(c.sprite)
+}
