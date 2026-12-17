@@ -25,7 +25,7 @@ every frame {
     after 1.5 seconds {
       var m = data_row("Moves", choose(enemy_party[0].moves))
       if random_int(1, 100) <= m.accuracy {
-        party[0].hp -= m.power
+        party[0].hp -= damage(enemy_party[0], party[0], name)
         battle_msg = enemy_kind + " used " + m.name + "!"
       } else {
         battle_msg = enemy_kind + " missed!"
