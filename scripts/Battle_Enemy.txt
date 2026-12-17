@@ -48,8 +48,9 @@ every frame {
     }
   }
   if party[0].hp <= 0 and not over {
-    if len(party) > 1 {
+    if len(party) > 1 and party[1].hp > 0 {
       switch_mon()
+      turn = "player"
     } else {
     over = true
     after 3 seconds {
