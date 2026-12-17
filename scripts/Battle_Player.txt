@@ -11,10 +11,10 @@ fn use_move(name) {
         enemy_party[0].hp -= damage(party[0], enemy_party[0], name)
         battle_msg = party[0].kind + " used  " + m.name + "!"
     if last_mult == 2 {
-      battle_msg = "It was super effective!"
+      battle_msg = str(m.name) + " was super effective!"
   }
     if last_mult == 0.5 {
-      battle_msg = "It wasn't very effective..."
+      battle_msg = str(m.name) + " wasn't very effective..."
     }
   } else {
     battle_msg = party[0].kind + " missed!"  
