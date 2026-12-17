@@ -13,6 +13,9 @@ fn use_move(name) {
     if last_mult == 2 {
       battle_msg = "It was super effective!"
   }
+    if last_mult == 0.5 {
+      battle_msg = "It wasn't very effective..."
+    }
   } else {
     battle_msg = party[0].kind + " missed!"  
     }
