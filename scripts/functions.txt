@@ -23,5 +23,6 @@ global fn damage(attacker, defender, move) {
   var m = data_row("Moves", move)
   var row = data_row("Types", m.type)
   var mult = row[defender.type]
-  return m.power * mult
+  last_mult = mult
+  return m.power * last_mult
 }

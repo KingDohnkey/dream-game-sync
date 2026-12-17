@@ -4,3 +4,4 @@ global enemy_kind = ""
 global turn = "player"
 global enemy_party = []
 global battle_msg = ""
+global last_mult = 1
