@@ -21,4 +21,5 @@ global fn heal_party() {
 
 global fn damage(attacker, defender, move) {
   var m = data_row("Moves", move)
+  
 }
