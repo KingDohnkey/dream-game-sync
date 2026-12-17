@@ -26,13 +26,13 @@ every frame {
       var move_name = choose(enemy_party[0].moves)
       var m = data_row("Moves", move_name)
       if random_int(1, 100) <= m.accuracy {
-        party[0].hp -= damage(enemy_party[0], party[0], name)
+        party[0].hp -= damage(enemy_party[0], party[0], move_name)
         battle_msg = enemy_kind + " used " + m.name + "!"
         if last_mult == 2 {
-          battle_msg = "It was super effective!"
+          battle_msg = str(move_name) + " was super effective!"
         }
         if last_mult == 0.5 {
-          battle_msg = "It wasn't very effective..."
+          battle_msg = str(move_name) + " wasn't very effective..."
         }
       } else {
         battle_msg = enemy_kind + " missed!"

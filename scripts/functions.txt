@@ -20,7 +20,7 @@ global fn heal_party() {
 }
 
 global fn damage(attacker, defender, move) {
-  var m = data_row("Moves", name)
+  var m = data_row("Moves", move)
   var row = data_row("Types", m.type)
   var mult = row[defender.type]
   last_mult = mult
