@@ -18,3 +18,7 @@ global fn heal_party() {
     mon.hp = mon.max_hp
   }
 }
+
+global fn damage(attacker, defender, move) {
+  
+}
