@@ -23,8 +23,12 @@ global fn damage(attacker, defender, move) {
   var m = data_row("Moves", move)
   var row = data_row("Types", m.type)
   var mult = row[defender.type]
+  var result = (m.power + attacker.attack - defender.defense)
   last_mult = mult
-  return (m.power + attacker.attack - defender.defense) * last_mult
+  if result < 0 {
+    result = 1
+  return result * last_mult
+  }
 }
 
 global fn switch_mon() {
