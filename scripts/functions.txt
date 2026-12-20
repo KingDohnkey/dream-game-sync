@@ -39,3 +39,5 @@ global fn switch_mon() {
   battle_msg = "Come on, " + str(party[0].kind) + "!"
   turn = "enemy"
 }
+
+global fn start_wild_battle() {}
