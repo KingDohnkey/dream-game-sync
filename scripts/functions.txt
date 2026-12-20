@@ -44,4 +44,5 @@ global fn switch_mon() {
 global fn start_wild_battle(kind) {
   enemy_kind = kind
   is_wild = true
+  open_screen("Battle")
 }
