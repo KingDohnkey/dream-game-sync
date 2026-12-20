@@ -54,6 +54,7 @@ every frame {
       party[0].hp += party[0].level + 2
       party[0].attack += 1
       party[0].defense += 1
+      add(beaten_trainers, current_trainer)
       var xp_leftover = party[0].xp - xp_needed
       party[0].xp = xp_leftover
     }

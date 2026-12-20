@@ -1,5 +1,6 @@
 global fn start_battle(kind){
   enemy_kind = kind
+  current_trainer = str(x) + "," + str(y)
   open_screen("Battle")
 }
 

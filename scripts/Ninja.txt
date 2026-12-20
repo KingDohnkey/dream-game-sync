@@ -4,9 +4,11 @@ var beaten = false
 every frame {
     if got_starter == true {
       if spotted == false {
+        if contains(beaten_trainers, spot) {
           if abs(x - Player.x) < 8 and Player.y > y {
           start_battle("Ninja")
           spotted = true
+        }
       }
     }
   }
