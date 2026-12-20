@@ -42,7 +42,9 @@ every frame {
     }
   }
   if enemy_party[0].hp <= 0 and not over {
+    if not is_wild {
     add(beaten_trainers, current_trainer)
+  }
     party[0].xp += enemy_party[0].xp_given
     battle_msg = "You earned " + str(enemy_party[0].xp_given) + "XP!"
     var xp_needed = party[0].level * 20 
