@@ -51,7 +51,7 @@ every frame {
       party[0].level += 1
       var row = data_row("Creatures", party[0].kind)
       var column = "learn_" + str(party[0].level)
-      if len(party[0].moves) < 0 {
+      if len(party[0].moves) < 4 {
       if contains(row, column) {
         var new_move = row[column]
         if new_move != "" {
