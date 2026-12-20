@@ -1,11 +1,13 @@
 var spotted = false
 
 every frame {
-  if got_starter == true {
-    if spotted == false {
-      if abs(x - Player.x) < 8 and Player.y > y {
-        start_battle("Goblin")
-        spotted = true
+    if got_starter == true {
+      if spotted == false {
+        if not contains(beaten_trainers, str(x) + "," + str(y)) {
+          if abs(x - Player.x) < 8 and Player.y > y and Player.y - y < 60 {
+          start_battle("Goblin")
+          spotted = true
+        }
       }
     }
   }
