@@ -19,8 +19,6 @@ battle_msg = ""
 }
 
 every frame {
-  print(str(party[0].xp))
-  print(str(party[0].level))
   text(enemy_kind + " HP: " + str(enemy_party[0].hp) + "/" + str(enemy_party[0].max_hp), x, y - 18)
   if turn == "enemy" and not thinking and not over and enemy_party[0].hp > 0 {
     thinking = true
