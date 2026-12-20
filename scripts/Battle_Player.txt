@@ -29,6 +29,7 @@ every frame {
   var c = data_row("Creatures", mon.kind)
   set_sprite(c.sprite)
   text(mon.kind + " HP: " + str(mon.hp) + "/" + str(mon.max_hp), x, y - 18)
+  text(mon.kind + " Level: " + str(mon.level), x, y + 10)
   var line = ""
   for i in 1 to len(mon.moves) {
     line = line + str(i) + ":" + mon.moves[i - 1] + "  "
