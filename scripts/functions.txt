@@ -40,4 +40,6 @@ global fn switch_mon() {
   turn = "enemy"
 }
 
-global fn start_wild_battle() {}
+global fn start_wild_battle() {
+  enemy_kind = kind
+}
