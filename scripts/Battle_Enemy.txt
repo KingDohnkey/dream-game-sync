@@ -51,11 +51,13 @@ every frame {
       party[0].level += 1
       var row = data_row("Creatures", party[0].kind)
       var column = "learn_" + str(party[0].level)
+      if len(party[0].moves) < 0 {
       if contains(row, column) {
         var new_move = row[column]
         if new_move != "" {
           add(party[0].moves, new_move)
           battle_msg = party[0].kind + " learned " + new_move + "!"
+          }
         }
       }
       party[0].max_hp += party[0].level + 4
