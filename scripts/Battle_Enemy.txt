@@ -19,6 +19,7 @@ battle_msg = ""
 }
 
 every frame {
+  print(str(party[0].xp))
   text(enemy_kind + " HP: " + str(enemy_party[0].hp) + "/" + str(enemy_party[0].max_hp), x, y - 18)
   if turn == "enemy" and not thinking and not over and enemy_party[0].hp > 0 {
     thinking = true
@@ -42,6 +43,8 @@ every frame {
     }
   }
   if enemy_party[0].hp <= 0 and not over {
+    party[0].xp += enemy_party[0].xp_given
+    battle_msg = "You earned " + str(enemy_party[0].xp_given) + "XP!"
     over = true
     after 3 seconds {
       close_screen()
