@@ -1,5 +1,4 @@
 var spotted = false
-var beaten = false
 
 every frame {
     if got_starter == true {
