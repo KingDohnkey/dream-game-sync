@@ -34,12 +34,14 @@ global fn damage(attacker, defender, move) {
 
 global fn switch_mon() {
   var temp = party[0]
+  is_wild = false
   party[0] = party[1]
   party[1] = temp
   battle_msg = "Come on, " + str(party[0].kind) + "!"
   turn = "enemy"
 }
 
-global fn start_wild_battle() {
+global fn start_wild_battle(kind) {
   enemy_kind = kind
+  is_wild = true
 }
