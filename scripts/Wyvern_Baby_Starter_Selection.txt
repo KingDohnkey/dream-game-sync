@@ -6,5 +6,6 @@ when created {
 when clicked {
   got_starter = true
   add(party, make_creature("Wyvern Baby"))
+  add(party, make_creature("Goblin"))
   close_screen()
 }

@@ -25,7 +25,6 @@ fn use_move(name) {
 }
 
 every frame {
-  add(party, make_creature("Goblin"))
   var mon = party[0]
   var c = data_row("Creatures", mon.kind)
   set_sprite(c.sprite)
