@@ -44,16 +44,16 @@ every frame {
     }
   }
   if enemy_party[0].hp <= 0 and not over {
+    party[0].xp += enemy_party[0].xp_given
+    battle_msg = "You earned " + str(enemy_party[0].xp_given) + "XP!"
     var xp_needed = party[0].level * 2 
     if party[0].xp >= xp_needed {
       party[0].level += 1
       party[0].max_hp += party[0].level + 4
       party[0].hp += party[0].level + 2
-      var xp_leftover = xp_needed - party[0].hp
+      var xp_leftover = party[0].xp - xp_needed
       party[0].xp = xp_leftover
     }
-    party[0].xp += enemy_party[0].xp_given
-    battle_msg = "You earned " + str(enemy_party[0].xp_given) + "XP!"
     over = true
     after 3 seconds {
       close_screen()
