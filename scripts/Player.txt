@@ -1,5 +1,7 @@
 var walk_speed = 60
 var creatures = 0
+var last_x = 0
+var last_y = 0
 
 every frame {
   var dx = key("right") - key("left")
@@ -26,4 +28,12 @@ every frame {
     play_animation("wizard walk north")
     animation_speed = 1
   }
+  var moved = x != last_x or y != last_y
+  if moved and touching(Grass) and got_starter {
+    if random_int(1, 200) == 1 {
+      start_wild_battle(choose("Ninja", "Goblin"))
+    }
+  }
+  last_x = x
+  last_y = y
 }
