@@ -37,7 +37,7 @@ every frame {
     line = line + str(i) + ":" + mon.moves[i - 1] + "  "
   }
   text(line, 160, 150)
-  if turn == player {
+  if turn == "player" {
     if picking {
       var list = ""
       for i in 1 to len(party) {
@@ -48,4 +48,20 @@ every frame {
         if key_pressed(str(i)) {
           switch_mon(i - 1)
           picking = false
-          
+        }
+      }
+      if key_pressed("s") {
+        picking = false
+      } else {
+        for i in 1 to len(mon.moves) {
+          if key_pressed(str(i)) {
+            use_move(mon.moves[i - 1])
+          }
+          if len(party) > 1 and key_pressed("s") {
+            picking = true
+          }
+        }
+      }
+    }
+        }
+      }
