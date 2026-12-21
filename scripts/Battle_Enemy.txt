@@ -22,10 +22,11 @@ every frame {
   text(enemy_kind + " HP: " + str(enemy_party[0].hp) + "/" + str(enemy_party[0].max_hp), x, y - 18)
   if turn == "player" and is_wild and not over {
     if key_pressed("f") {
-      if random_int(1, 10) < 8 {
+      if random_int(1, 10) <= 8 {
       close_screen()
       } else {
         battle_msg = "You can't flee!"
+        turn = "enemy"
       }
     }
   }
