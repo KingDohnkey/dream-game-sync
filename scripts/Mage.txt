@@ -19,8 +19,12 @@ every frame {
   }
   if talking == true and talked_1 == true {
     text("Welcome to the land of creatures!", x - camera_x - 30, y - camera_y - 10)
+    talked_2 = true
   }
-  if talking == true and talked_1 == true {
-    text("Welcome to the land of creatures!", x - camera_x - 30, y - camera_y - 10)
+  if talking == true and talked_1 == true and talked_2 == true and got_starter == false {
+    text("After getting your starter you can fight", x - camera_x - 30, y - camera_y - 10)
+  }
+  if talking == true and talked_1 == true and got_starter == true {
+    text("Oh! You chose the baby Wyvern!", x - camera_x - 30, y - camera_y - 10)
   }
 }
