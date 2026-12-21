@@ -46,6 +46,9 @@ every frame {
       text(list, 160, 135)
       for i in 2 to len(party) {
         if key_pressed(str(i)) {
+          if party[0].hp <= 0 {
+            switch_mon()
+          }
           switch_mon(i - 1)
           picking = false
         }
