@@ -19,8 +19,6 @@ battle_msg = ""
 }
 
 every frame {
-  print(len(party))
-  print(pouches)
   text(enemy_kind + " HP: " + str(enemy_party[0].hp) + "/" + str(enemy_party[0].max_hp), x, y - 18)
   if turn == "player" and is_wild and not over {
     if key_pressed("f") {
@@ -111,7 +109,6 @@ every frame {
     }
   }
   if party[0].hp <= 0 and not over {
-    if len(party) > 1 and party[1].hp > 0 {
       var healthy = 0
       for i in 2 to len(party) {
         if healthy == 0 and party[i - 1].hp > 0 {
@@ -128,7 +125,6 @@ every frame {
       close_screen()
     }
     }
-  }
   if over and enemy_party[0].hp <= 0 {
     enemy_party[0].hp = 0
     text("You Won!", 140, 75)
