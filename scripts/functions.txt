@@ -1,6 +1,7 @@
 global fn start_battle(kind){
   enemy_kind = kind
   current_trainer = str(x) + "," + str(y)
+  is_wild = false
   open_screen("Battle")
 }
 
@@ -32,11 +33,10 @@ global fn damage(attacker, defender, move) {
     return result * last_mult
 }
 
-global fn switch_mon() {
+global fn switch_mon(slot) {
   var temp = party[0]
-  is_wild = false
-  party[0] = party[1]
-  party[1] = temp
+  party[] = party[1]
+  party[slot] = temp
   battle_msg = "Come on, " + str(party[0].kind) + "!"
   turn = "enemy"
 }
