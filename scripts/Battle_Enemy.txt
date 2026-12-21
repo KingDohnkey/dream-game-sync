@@ -118,6 +118,9 @@ every frame {
           healthy = i - 1
         }
       }
+      if healthy > 0 {
+        switch_mon(healthy)
+      }
     } else {
     over = true
     after 3 seconds {
