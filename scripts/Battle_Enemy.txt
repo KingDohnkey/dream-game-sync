@@ -30,11 +30,12 @@ every frame {
       }
     }
   }
-  if turn == "player" and is_wild and not over and pouches > 0 {
+  if turn == "player" and is_wild and not over {
     if key_pressed("c") {
       if pouches == 0 {
         battle_msg = "No pouches left!"
-      }
+      } else {
+        if pouches > 0 {
       var chance = 90 - floor(enemy_party[0].hp * 70 / enemy_party[0].max_hp)
       if random_int(1, 100) <= chance {
         add(party, enemy_party[0])
@@ -51,6 +52,8 @@ every frame {
     } 
     }
   }
+}
+}
   if turn == "enemy" and not thinking and not over and enemy_party[0].hp > 0 {
     thinking = true
     after 1.5 seconds {
