@@ -35,7 +35,7 @@ global fn damage(attacker, defender, move) {
 
 global fn switch_mon(slot) {
   var temp = party[0]
-  party[] = party[1]
+  party[0] = party[slot]
   party[slot] = temp
   battle_msg = "Come on, " + str(party[0].kind) + "!"
   turn = "enemy"
