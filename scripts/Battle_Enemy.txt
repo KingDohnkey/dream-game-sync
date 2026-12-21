@@ -117,7 +117,7 @@ every frame {
       }
       if healthy > 0 {
         switch_mon(healthy)
-      }
+        turn = "player"
     } else {
     over = true
     after 3 seconds {
@@ -125,6 +125,7 @@ every frame {
       close_screen()
     }
     }
+  }
   if over and enemy_party[0].hp <= 0 {
     enemy_party[0].hp = 0
     text("You Won!", 140, 75)
