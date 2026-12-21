@@ -1,3 +1,5 @@
+var picking = false
+
 when created {
   turn = "player"
   battle_msg = ""
