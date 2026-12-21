@@ -1,5 +1,7 @@
 var talking = false
 var talked_1 = false
+var talked_starter = false
+var talked_2 = false
 
 when clicked {
   if not talking {
@@ -14,6 +16,9 @@ when clicked {
 every frame {
   if talking == true and talked_1 == false {
     text("Hello there traveller", x - camera_x - 30, y - camera_y - 10)
+  }
+  if talking == true and talked_1 == true {
+    text("Welcome to the land of creatures!", x - camera_x - 30, y - camera_y - 10)
   }
   if talking == true and talked_1 == true {
     text("Welcome to the land of creatures!", x - camera_x - 30, y - camera_y - 10)
