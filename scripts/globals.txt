@@ -8,3 +8,4 @@ global turn = "player"
 global battle_msg = ""
 global last_mult = 1
 global is_wild = false
+global pouches = 5

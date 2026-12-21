@@ -30,6 +30,24 @@ every frame {
       }
     }
   }
+  if turn == "player" and is_wild and not over and pouches > 0 {
+    if key_pressed("c") {
+      var chance = 90 - floor(enemy_party[0].hp * 70 / enemy_party[0].max_hp)
+      if random_int(1, 100) <= chance {
+        add(party, enemy_party[0])
+        battle_msg = "You caught " + enemy_kind + "!"
+        pouches -= 1
+        over = true
+        after 3 seconds {
+          close_screen()
+        } 
+      }
+    } else {
+      battle_msg = enemy_kind + " broke free!"
+      turn = "enemy"
+      pouches -= 1
+    }
+  }
   if turn == "enemy" and not thinking and not over and enemy_party[0].hp > 0 {
     thinking = true
     after 1.5 seconds {
