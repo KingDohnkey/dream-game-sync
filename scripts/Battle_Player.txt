@@ -47,7 +47,7 @@ every frame {
       for i in 2 to len(party) {
         if key_pressed(str(i)) {
           if party[0].hp <= 0 {
-            switch_mon()
+            battle_msg = party[0].kind + " fainted!"
           }
           switch_mon(i - 1)
           picking = false
