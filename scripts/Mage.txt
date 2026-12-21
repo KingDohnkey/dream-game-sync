@@ -2,16 +2,18 @@ var talking = false
 var talked_1 = false
 
 when clicked {
-  talking = true
+  if not talking {
+    talking = true
+    after 3 seconds {
+      talking = false
+      talked_1 = true
+    }
+  }
 }
 
 every frame {
   if talking == true and talked_1 == false {
     text("Hello there traveller", x - camera_x - 30, y - camera_y - 10)
-    after 3 seconds {
-      talking = false
-      talked_1 = true
-    }
   }
   if talking == true and talked_1 == true {
     text("Welcome to the land of creatures!", x - camera_x - 30, y - camera_y - 10)
