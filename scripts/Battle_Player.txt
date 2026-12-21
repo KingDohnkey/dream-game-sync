@@ -46,13 +46,14 @@ every frame {
       text(list, 160, 135)
       for i in 2 to len(party) {
         if key_pressed(str(i)) {
-          if party[0].hp <= 0 {
-            battle_msg = party[0].kind + " fainted!"
-          }
+          if party[i - 1].hp <= 0 {
+            battle_msg = party[i - 1].kind + " fainted!"
+          } else {
           switch_mon(i - 1)
           picking = false
         }
       }
+    }
       if key_pressed("s") {
         picking = false
       } 
