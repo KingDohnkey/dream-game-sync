@@ -112,8 +112,12 @@ every frame {
   }
   if party[0].hp <= 0 and not over {
     if len(party) > 1 and party[1].hp > 0 {
-      switch_mon(1)
-      turn = "player"
+      var healthy = 0
+      for i in 2 to len(party) {
+        if healthy == 0 and party[i - 1].hp > 0 {
+          healthy = i - 1
+        }
+      }
     } else {
     over = true
     after 3 seconds {
