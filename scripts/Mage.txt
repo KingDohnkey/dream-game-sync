@@ -1,3 +1,11 @@
+var talking = false
+
 when clicked {
-  text("Hello there traveller", x, y - 10)
+  talking = true
+}
+
+every frame {
+  if talking == true {
+    text("Hello there traveller", x, y - 10)
+  }
 }
